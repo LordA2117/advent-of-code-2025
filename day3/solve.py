@@ -1,35 +1,35 @@
 import sys
-from pprint import pprint
 
-filename = sys.argv[1]
-
-
-def process_input(filename):
-    with open(filename) as file:
-        content = [_.strip() for _ in file.readlines()]
-        return content
+filename = "sample.txt"
+if len(sys.argv) == 2:
+    filename = sys.argv[1]
 
 
-data = process_input(filename)
-# print(data)
+with open(filename, mode='r') as file:
+    contents = [_.strip() for _ in file.readlines()]
 
+print(contents)
+
+
+def get_biggest_num(string: str, length: int):
+    if length == 1:
+        return max(string)
+
+    first_dig = max(string[:-(length -1)])
+    i = string.index(first_dig)
+    return first_dig + get_biggest_num(string[(i+1):], length -1)
 
 def p1():
-    ans = 0
-    for string in data:
-        largest = 0
-        for i in range(len(string)):
-            for j in range(i + 1, len(string)):
-                num = (10 * int(string[i])) + int(string[j])
-                if num > largest:
-                    largest = num
-        ans += largest
-    print(ans)
-
+    res = 0
+    for i in contents:
+        res += int(get_biggest_num(i, 2))
+    return res
 
 def p2():
-    ans = 0
-    pass
+    res = 0
+    for i in contents:
+        res += int(get_biggest_num(i, 12))
+    return res
 
-
-p2()
+print(f"Part 1: {p1()}")
+print(f"Part 2: {p2()}")
